@@ -1,0 +1,14 @@
+/* 简洁工具栏样式 */
+.toolbar {
+    -fx-background-color: linear-gradient(to bottom, #f7f7f7, #e6e6e6);
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.text-field {
+    -fx-background-color: white;
+}

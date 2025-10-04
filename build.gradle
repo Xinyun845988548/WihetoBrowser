@@ -1,0 +1,31 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    // 保留 mavenCentral 以备后续需要，但当前使用本地 JavaFX SDK
+    mavenCentral()
+}
+
+dependencies {
+    // 使用本地 JavaFX SDK 的全部 jar
+    implementation fileTree(dir: 'C:/Program Files/Java/javafx-sdk-24.0.2/lib', include: ['*.jar'])
+}
+
+application {
+    mainClass = 'com.wiheto.browser.MainApp'
+    // 通过 JVM 参数显式指定 JavaFX 模块路径与模块列表（无需外网）
+    applicationDefaultJvmArgs = [
+        '--module-path', 'C:/Program Files/Java/javafx-sdk-24.0.2/lib',
+        '--add-modules', 'javafx.controls,javafx.web'
+    ]
+}
+
+// Ensure UTF-8
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Jar) {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
